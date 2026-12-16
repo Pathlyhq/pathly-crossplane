@@ -26,3 +26,15 @@ jobs:
       - run: go tool cover -func=covclient.txt
       - run: go test ./... -count=1
       - run: go build -o bin/provider ./cmd/provider
+
+  # Every released version (manifest and vX.Y.Z tags) has its CHANGELOG.md section.
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh
